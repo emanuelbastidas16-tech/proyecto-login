@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar Usuario</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Editar Usuario</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body>
+
+  <div class="container mt-5">
+    <div class="row justify-content-center">
+      <div class="col-md-6 col-lg-5">
+        <div class="card edit-card">
+          <div class="card-body">
+            <h2 class="text-center mb-4">Editar Usuario</h2>
+            <form action="" method="POST">
+              <div class="mb-3">
+                <label for="name" class="form-label">Nombre de usuario</label>
+                <input type="text" class="form-control" id="name" name="name" value="{{ user[1] }}" required>
+              </div>
+              <div class="mb-3">
+                <label for="email" class="form-label">Email</label>
+                <input type="email" class="form-control" id="email" name="email" value="{{ user[2] }}" required>
+              </div>
+              <div class="d-flex justify-content-between">
+                <button type="submit" class="btn btn-primary px-4">Guardar</button>
+                <a href="{{ url_for('home') }}" class="btn btn-secondary px-4">Cancelar</a>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <style>
+    /* Caja con sombra y bordes redondeados */
+    .edit-card {
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+      border-radius: 10px;
+      border: 1px solid #ddd;
+      padding: 20px;
+    }
+
+    /* Botones alineados y de tamaño consistente */
+    .edit-card .btn {
+      min-width: 120px;
+    }
+  </style>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<style>
+  body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background: linear-gradient(to bottom, #ffffff 0%, #007bff 100%); /* azul arriba -> blanco abajo */
+  }
+
+  main {
+    flex: 1;
+  }
+
+  footer {
+    margin-top: auto;
+  }
+</style>
+
+</body>
+</html>

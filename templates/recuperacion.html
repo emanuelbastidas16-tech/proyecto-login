@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recuperación de Contraseña</title>
+  <link rel="stylesheet" href="../style.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="col-md-6 col-lg-6 mt-5">
+      <div class="card recovery-card">
+        <div class="card-body">
+          <h2 class="text-center mb-4">Recuperación de Contraseña</h2>
+
+          {% with messages = get_flashed_messages() %}
+            {% if messages %}
+              <div class="alert alert-danger text-center">
+                {{ messages[0] }}
+              </div>
+            {% endif %}
+          {% endwith %}
+
+          <form action="{{ url_for('recuperacion') }}" method="POST" class="mt-4">
+            <div class="mb-3">
+              <label for="email" class="form-label">Ingrese el correo</label>
+              <input type="email" name="email" id="email" class="form-control" placeholder="usuario@correo.com" required>
+            </div>
+
+            <!-- Botón pequeño y negro -->
+            <div class="text-center">
+              <button type="submit" class="btn btn-dark btn-sm px-4">Continuar</button>
+            </div>
+          </form>
+
+          <!-- Link ordenado debajo -->
+          <div class="text-center mt-4">
+            <a href="{{ url_for('login') }}" class="text-decoration-none">Volver al Login</a>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+/* Caja con sombra y bordes redondeados */
+.recovery-card {
+  box-shadow: 0 6px 200px rgba(0,0,0,0.3);
+  border-radius: 10px;
+  border: 1px solid #ddd;
+}
+
+/* Botón pequeño y negro */
+.btn-dark.btn-sm {
+  font-size: 0.85rem;
+  padding: 6px 16px;
+}
+</style>
+<style>
+  body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background: linear-gradient(to bottom, #ffffff 0%, #007bff 100%); /* azul arriba -> blanco abajo */
+  }
+
+  main {
+    flex: 1;
+  }
+
+  footer {
+    margin-top: auto;
+  }
+</style>
+
+</body>
+</html>

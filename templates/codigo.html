@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ingresar Código</title>
+  <link rel="stylesheet" href="../style.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6 col-lg-4">
+      <div class="card code-card">
+        <div class="card-body">
+          <h2 class="text-center mb-4">Ingresar Código</h2>
+
+          {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+              {% for category, message in messages %}
+                <div class="alert alert-{{ category }} text-center">{{ message }}</div>
+              {% endfor %}
+            {% endif %}
+          {% endwith %}
+
+          <form action="{{ url_for('codigo', email=email) }}" method="POST" class="mt-4">
+            <div class="mb-3">
+              <label for="codigo" class="form-label">Código de 6 dígitos</label>
+              <input type="text" name="codigo" id="codigo" class="form-control" 
+                     placeholder="123456" required pattern="\d{6}" 
+                     title="Ingresa un código de 6 dígitos">
+            </div>
+
+            <!-- Botón original, se queda verde y ancho -->
+            <button type="submit" class="btn btn-success w-100">Verificar</button>
+          </form>
+
+          <!-- Link ordenado debajo -->
+          <div class="text-center mt-4">
+            <a href="{{ url_for('recuperacion') }}" class="text-decoration-none">Volver a Recuperación</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+/* Caja con sombra y bordes redondeados */
+.code-card {
+  box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+  border-radius: 10px;
+  border: 1px solid #ddd;
+}
+</style>
+
+<style>
+  body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background: linear-gradient(to bottom, #ffffff 0%, #007bff 100%); /* azul arriba -> blanco abajo */
+  }
+
+  main {
+    flex: 1;
+  }
+
+  footer {
+    margin-top: auto;
+  }
+</style>
+
+</body>
+</html>

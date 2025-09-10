@@ -1,0 +1,7 @@
+Flask
+flask-mysqldb
+flask-bcrypt
+Flask-Mail
+python-dotenv
+itsdangerous
+gunicorn

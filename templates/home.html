@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Home</title>
+        <link rel="stylesheet" href="../style.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+        
+    </head>
+
+<body>
+
+    <style>
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    main {
+      flex: 1;
+    }
+
+    footer {
+      margin-top: auto;
+    }
+  </style>
+
+<style>
+.custom-btn {
+  background-color: white;
+  color: black;
+  border: 2px solid black;
+  transition: 0.3s;
+}
+
+.custom-btn:hover,
+.custom-btn:focus,
+.custom-btn:active {
+  background-color: black;
+  color: white;
+  border: 2px solid white;
+}
+
+.custom-dropdown {
+  background-color: white;
+  border: 2px solid black;
+}
+
+.custom-dropdown .dropdown-item {
+  color: black; 
+}
+
+.custom-dropdown .dropdown-item:hover,
+.custom-dropdown .dropdown-item:focus {
+  background-color: white; 
+  color: black;
+}
+</style>
+
+<nav class="navbar navbar-expand-lg" style="background-color: #007bff;"> 
+  <div class="container-fluid">
+    <div class="ms-auto">
+      <div class="dropdown">
+        <button 
+          class="btn custom-btn dropdown-toggle" 
+          type="button" 
+          id="menuDropdown" 
+          data-bs-toggle="dropdown" 
+          aria-expanded="false">
+          Menú
+        </button>
+        <ul class="dropdown-menu custom-dropdown dropdown-menu-end" aria-labelledby="menuDropdown">
+          <li>
+            <a class="dropdown-item custom-item" href="{{ url_for('contacto') }}">
+              <i class="fas fa-envelope me-2"></i>Contactanos
+            </a>
+          </li>
+          <li><hr class="dropdown-divider"></li>
+          <li>
+            <a class="dropdown-item custom-item text-danger" href="{{ url_for('logout') }}">
+              <i class="fas fa-sign-out-alt me-2"></i>Cerrar sesión
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</nav>
+
+        <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8 text-center">
+            <div class="welcome-message">
+                <h1 class="display-4 fw-bold">
+                Bienvenido: <span class="text-primary">{{ session['username'] }}</span>
+                </h1>
+            </div>
+            </div>    
+        </div>
+        </div>  
+
+<div class="container mt-4">
+  <div class="row">
+    <div class="col-md-6"> 
+      <h3 class="mb-3">Lista de usuarios</h3>
+      <table class="table custom-table">
+        <thead>
+          <tr>
+            <th scope="col">#</th>
+            <th scope="col">Usuarios</th>
+            <th scope="col">Email</th>
+            <th scope="col">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for user in users %}
+          <tr>
+            <th scope="row" class="text-center fw-bold">{{ user[0] }}</th>
+            <td>{{ user[1] }}</td>
+            <td>{{ user[2] }}</td>
+            <td class="text-center">
+              <a href="/edit/{{ user[0] }}" class="btn btn-sm btn-primary me-2">Editar</a>
+              {% if user[0] != session['user_id'] %}
+                <a href="/delete/{{ user[0] }}" class="btn btn-sm btn-danger">Eliminar</a>
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<style>
+/* Encabezado azul con letras negras */
+.custom-table thead {
+  background-color: #007bff;
+  color: black;
+}
+
+/* Bordes negros */
+.custom-table {
+  border: 2px solid black;
+}
+
+.custom-table th, .custom-table td {
+  border: 1px solid black;
+}
+
+/* Patrón de colores: azul claro y blanco */
+.custom-table tbody tr:nth-child(odd) {
+  background-color: #e6f0ff; /* azul claro */
+}
+
+.custom-table tbody tr:nth-child(even) {
+  background-color: #ffffff; /* blanco */
+}
+
+/* Centrar columna de acciones */
+.custom-table td .btn {
+  min-width: 70px; /* para alinear los botones */
+}
+</style>
+
+<style>
+  body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background: linear-gradient(to bottom, #ffffff 0%, #007bff 100%); /* azul arriba -> blanco abajo */
+  }
+
+  main {
+    flex: 1;
+  }
+
+  footer {
+    margin-top: auto;
+  }
+</style>
+
+        
+    <footer class="bg-light text-center text-lg-start">
+        <div class="container p-4">
+        <div class="row">
+
+            <div class="col-lg-6 col-md-12 mb-4 mb-md-0">
+            <h5 class="text-uppercase">Proyecto</h5>
+            <p>Proyecto desarrollado en Html, Css, Bootstrap, Python y Flask.</p>
+            </div>
+
+            <div class="col-lg-3 col-md-6 mb-4 mb-md-0">
+            <h5 class="text-uppercase mb-0">Contacto</h5>
+            <ul class="list-unstyled">
+                <li><i class="fas fa-envelope me-2"></i>emanuelbastidas16@gmail.com</li>
+                <li><i class="fas fa-phone me-2"></i>04125424036</li>
+                <li><i class="fab fa-whatsapp me-2"></i>
+                <a href="https://wa.me/+584125424036" target="_blank" class="text-dark">WhatsApp</a>
+                </li>
+            </ul>
+            </div>
+
+        </div>
+        </div>
+
+        <div class="text-center p-3" style="background-color: rgba(0, 0, 0, 0.05);">
+        © 2025 Proyecto web | Desarrollado por Emanuel García y Diego Valderrama
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js" integrity="sha384-IQsoLXl5PILFhosVNubq5LC7Qb9DXgDA9i+tQ8Zj3iwWAwPtgFTxbJ8NT4GN1R8p" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.min.js" integrity="sha384-cVKIPhGWiC2Al4u+LWgxfKTRIcfu0JTxR+EQDz/bgldoEyl4H0zUF0QKbrJ0EcQF" crossorigin="anonymous"></script>
+</body>
+
+</html>
